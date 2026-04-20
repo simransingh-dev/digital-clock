@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #020617);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+}
+
+/* Light Mode */
+body.light {
+    background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc);
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+/* Toggle Button */
+#toggleBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Card */
+.clock-card {
+    padding: 50px 70px;
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 25px rgba(56,189,248,0.15);
+
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.clock-card:hover {
+    transform: scale(1.05);
+}
+
+/* Top */
+.top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#greeting {
+    color: #cbd5f5;
+    font-size: 18px;
+}
+
+/* Dot */
+.dot {
+    width: 10px;
+    height: 10px;
+    background: #38bdf8;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.2; }
+}
+
+/* Time */
+#time {
+    font-size: 72px;
+    margin: 10px 0;
+
+    background: linear-gradient(90deg, #38bdf8, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 10px rgba(56,189,248,0.4);
+}
+
+/* Date */
+#date {
+    color: #94a3b8;
+}
